@@ -27,6 +27,7 @@ export const CONTACT_ICONS: Record<ContactKey, IconComponent> = {
 // One drawn glyph per project, so rows without a screenshot still read at a glance.
 export const PROJECT_ICONS: Record<string, IconComponent> = {
 	aan: ScanIcon,
+	'icj-citation-graph': GraphIcon,
 	'ugc-moderation': FileTextIcon,
 	'aurora-ai': GraphIcon,
 	'plant-disease': CircuitryIcon,

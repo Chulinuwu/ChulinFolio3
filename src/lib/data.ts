@@ -190,14 +190,28 @@ export const projects: Project[] = [
 		slug: 'aan',
 		name: 'Aan-1.0',
 		description:
-			'Thai and English document parser: a 0.6B-parameter model fine-tuned from NVIDIA Nemotron 3.5 Parse that reads a page into ordered text, layout blocks and LaTeX tables.',
+			'Top ThaiOCRBench score among seven open engines: a 0.6B-parameter Thai and English document parser that reads a page into ordered text, layout blocks and LaTeX tables.',
 		explanation:
-			'Aan (Thai for "read") keeps the Nemotron 3.5 Parse architecture, prompt and output format, then fine-tunes it on Thai and English pages. Each page comes back as reading-order text with a layout class and bounding box per block, with tables written in LaTeX. On 348 real pages of printed text, handwriting and forms it scores 91.2 character-trigram F1, level with Typhoon OCR V2 2B (90.6) within the bootstrap interval and above five other open engines. On ThaiOCRBench its three-task mean of 0.655 ties AksonOCR-Lite (0.648), while on MDPBench it scores 80.8, level with Typhoon OCR V2 2B and behind PaddleOCR-VL-1.8 (84.4). The model card ships a reproduce package that reruns every public benchmark from pinned code, data and weights.',
+			'Aan (Thai for "read") turns a scanned or photographed page into reading-order text, with a layout class and bounding box per block and tables written in LaTeX. Across the three full-page tasks of ThaiOCRBench (document parsing, full-page OCR and table parsing) it averages 0.655, the highest of the seven open engines compared, ahead of AksonOCR-Lite (0.648) and Typhoon OCR V2 2B (0.618), and it leads table parsing outright at 0.627. On 348 real pages of printed text, handwriting and forms it scores 91.2 character-trigram F1, the best of the seven. The model card ships a reproduce package that reruns every public benchmark from pinned code, data and weights.',
 		role: 'ML Engineer',
 		category: 'data-science',
-		techStack: ['PyTorch', 'Transformers', 'Nemotron 3.5 Parse', 'OCR', 'Document parsing'],
+		techStack: ['PyTorch', 'Transformers', 'OCR', 'Document parsing'],
 		link: 'https://huggingface.co/Chulinz/Aan-1.0',
 		image: '/projects/aan.webp',
+		featured: true
+	},
+	{
+		slug: 'icj-citation-graph',
+		name: 'ICJ Citation Graph',
+		description:
+			'Citation graph of the International Court of Justice: 6,901 decisions, pleadings and oral records split into 1.2M embedded passages and linked to the cases, treaties and UN resolutions they cite.',
+		explanation:
+			'An open dataset of the decisions, pleadings and oral records of the International Court of Justice, built as a Neo4j graph. Each document is split into passages with Qwen3-Embedding-8B vectors for search by meaning, then linked to the 571 cases, 12,375 treaty provisions and 20,292 UN resolutions it cites, about 88,000 citation edges in all. The graph tracks which decisions each citation pass has read, so a restored copy can run the weekly update and fetch only what is new. It ships as a Neo4j dump plus Parquet tables, with a Docker Compose setup, a walkthrough notebook and validation files for every snapshot.',
+		role: 'Data Scientist',
+		category: 'data-science',
+		techStack: ['Python', 'Neo4j', 'Qwen3-Embedding-8B', 'Parquet', 'Docker'],
+		link: 'https://huggingface.co/datasets/VISAI-AI/icj-citation-graph',
+		image: '/projects/icj.webp',
 		featured: true
 	},
 	{

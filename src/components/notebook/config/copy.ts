@@ -10,9 +10,13 @@ export const HOME_COPY = {
 } as const;
 
 export const HOME_DECK = [
-	{ slug: 'nubsatang', subtitle: 'AI commerce SaaS / Founder', pen: 'pink' },
-	{ slug: 'aivertise', subtitle: 'Generative ad workflow / AI Engineer', pen: 'blue' },
 	{ slug: 'aan', subtitle: 'Thai document parsing model / ML Engineer', pen: 'orange' },
+	{ slug: 'nubsatang', subtitle: 'AI commerce SaaS / Founder', pen: 'pink' },
+	{
+		slug: 'icj-citation-graph',
+		subtitle: 'Legal citation graph dataset / Data Scientist',
+		pen: 'blue'
+	},
 	{ slug: 'ugc-moderation', subtitle: 'Thai-English moderation / MLOps', pen: 'green' }
 ] as const;
 
@@ -45,6 +49,8 @@ export const ZONE_COPY = {
 
 export const LAB_CAPTIONS: Record<string, string> = {
 	aan: 'Reads Thai and English pages into ordered text, layout blocks and LaTeX tables.',
+	'icj-citation-graph':
+		'Links every ICJ document to the cases, treaties and UN resolutions it cites.',
 	aivertise: 'Turns a campaign PDF into ad layouts, text placement and finished creative.',
 	'ugc-moderation': 'Flags Thai-English profanity and sends borderline posts to human review.',
 	'aurora-ai': 'Predictive analytics on business data with BigQuery ML and Vertex AI.',
