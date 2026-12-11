@@ -1,6 +1,8 @@
 import { ZONE_COPY } from '../config/copy';
 import { SCENES } from '../config/scenes';
+import { featuredAchievements } from '../lib/achievements';
 import { experienceGroups } from '../lib/experiences';
+import AchievementRow from './AchievementRow';
 import ExperienceCard from './ExperienceCard';
 import SubHeading from './SubHeading';
 import ZoneSpread from './ZoneSpread';
@@ -21,6 +23,14 @@ export default function StudioPage() {
 						</ul>
 					</section>
 				))}
+				<section aria-labelledby="exp-achievements">
+					<SubHeading id="exp-achievements">{copy.achievements}</SubHeading>
+					<ul className="border-ink-line/20 mt-2 border-t">
+						{featuredAchievements().map((a) => (
+							<AchievementRow key={`${a.name}-${a.year}`} achievement={a} />
+						))}
+					</ul>
+				</section>
 			</div>
 		</ZoneSpread>
 	);

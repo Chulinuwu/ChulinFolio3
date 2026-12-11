@@ -1,6 +1,13 @@
 import type { ReactNode } from 'react';
 import type { PENS } from '../config/pens';
-import type { Experience, ExperienceArea, Project, ProjectCategory, contacts } from '@/lib/data';
+import type {
+	Experience,
+	ExperienceArea,
+	Hackathon,
+	Project,
+	ProjectCategory,
+	contacts
+} from '@/lib/data';
 
 export type ZoneId = 'lab' | 'studio' | 'workshop';
 
@@ -216,6 +223,10 @@ export interface ExperienceGroup {
 	id: string;
 	title: string;
 	cards: ExperienceCard[];
+}
+
+export interface AchievementRowProps {
+	achievement: Hackathon;
 }
 
 export interface ExperienceCardProps {

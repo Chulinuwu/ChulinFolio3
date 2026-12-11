@@ -36,8 +36,10 @@ export interface Hackathon {
 	name: string;
 	placement: string;
 	year: string;
-	description: string;
+	organizer?: string;
+	description?: string;
 	icon: 'trophy' | 'medal' | 'star';
+	featured: boolean;
 }
 
 export interface SkillCategory {
@@ -184,6 +186,20 @@ export const experiences: Experience[] = [
 ];
 
 export const projects: Project[] = [
+	{
+		slug: 'aan',
+		name: 'Aan-1.0',
+		description:
+			'Thai and English document parser: a 0.6B-parameter model fine-tuned from NVIDIA Nemotron 3.5 Parse that reads a page into ordered text, layout blocks and LaTeX tables.',
+		explanation:
+			'Aan (Thai for "read") keeps the Nemotron 3.5 Parse architecture, prompt and output format, then fine-tunes it on Thai and English pages. Each page comes back as reading-order text with a layout class and bounding box per block, with tables written in LaTeX. On 348 real pages of printed text, handwriting and forms it scores 91.2 character-trigram F1, level with Typhoon OCR V2 2B (90.6) within the bootstrap interval and above five other open engines. On ThaiOCRBench its three-task mean of 0.655 ties AksonOCR-Lite (0.648), while on MDPBench it scores 80.8, level with Typhoon OCR V2 2B and behind PaddleOCR-VL-1.8 (84.4). The model card ships a reproduce package that reruns every public benchmark from pinned code, data and weights.',
+		role: 'ML Engineer',
+		category: 'data-science',
+		techStack: ['PyTorch', 'Transformers', 'Nemotron 3.5 Parse', 'OCR', 'Document parsing'],
+		link: 'https://huggingface.co/Chulinz/Aan-1.0',
+		image: '/projects/aan.webp',
+		featured: true
+	},
 	{
 		slug: 'aurora-ai',
 		name: 'Aurora Analytic AI',
@@ -433,32 +449,46 @@ export const projects: Project[] = [
 
 export const hackathons: Hackathon[] = [
 	{
-		name: 'AiHack 2025',
-		placement: '3rd Runner Up',
+		name: 'AiHack Thailand (AUC Tournament)',
+		placement: 'Top 5',
+		year: '2026',
+		organizer: 'Aiful Corp',
+		icon: 'trophy',
+		featured: true
+	},
+	{
+		name: 'AiHack Thailand',
+		placement: 'Top 5',
 		year: '2025',
+		organizer: 'Aiful Corp',
 		description: 'Loan repayment prediction model using AutoGluon',
-		icon: 'trophy'
+		icon: 'trophy',
+		featured: true
 	},
 	{
 		name: 'Cyber Top Talent 2025',
 		placement: '7th / 500+ teams',
 		year: '2025',
 		description: 'Reverse engineering, web exploitation, cryptography',
-		icon: 'medal'
+		icon: 'medal',
+		featured: false
 	},
 	{
 		name: 'ITMX Hack to the Max 2025',
 		placement: 'Finalist (Top 15/200+)',
 		year: '2025',
 		description: 'Thailand Deferred Payment architecture',
-		icon: 'star'
+		icon: 'star',
+		featured: false
 	},
 	{
-		name: 'AiHack 2023',
-		placement: '3rd Runner Up',
+		name: 'AiHack Thailand',
+		placement: 'Top 5',
 		year: '2023',
+		organizer: 'Aiful Corp',
 		description: 'Loan repayment success prediction',
-		icon: 'trophy'
+		icon: 'trophy',
+		featured: true
 	}
 ];
 

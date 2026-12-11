@@ -11,6 +11,7 @@ import {
 	InstagramLogoIcon,
 	LinkedinLogoIcon,
 	QrCodeIcon,
+	ScanIcon,
 	UsersThreeIcon
 } from '@phosphor-icons/react/dist/ssr';
 import type { ContactKey, IconComponent } from '../types/notebook.types';
@@ -25,6 +26,7 @@ export const CONTACT_ICONS: Record<ContactKey, IconComponent> = {
 
 // One drawn glyph per project, so rows without a screenshot still read at a glance.
 export const PROJECT_ICONS: Record<string, IconComponent> = {
+	aan: ScanIcon,
 	'ugc-moderation': FileTextIcon,
 	'aurora-ai': GraphIcon,
 	'plant-disease': CircuitryIcon,
